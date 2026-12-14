@@ -1,10 +1,22 @@
-# Garden
+<p align="center"><img src=".github/readme/icon.png" width="72" height="72" alt="An arched greenhouse sheltering a sprout" /></p>
 
-Use this template to keep project decisions, team conventions and reusable
-tools in one workspace. Create a private repository from Garden before adding
-your own notes. Each product can keep its own Git history, instructions and CI.
+<h1 align="center">Garden</h1>
 
-## Start here
+<p align="center">A shared workspace for the decisions, tools and context behind your projects.</p>
+
+<p align="center">
+  <a href="https://github.com/KyleDerZweite/garden/generate"><strong>Use this template</strong></a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="soil/README.md">Field guide</a> ·
+  <a href="https://github.com/KyleDerZweite/plot">Plot template</a>
+</p>
+
+<p align="center"><img src=".github/readme/hero.webp" width="100%" alt="A glass conservatory among terraced gardens and mountain ridges" /></p>
+
+## Quick start
+
+Create a **private** repository from Garden and clone it before adding project notes.
+Each project keeps its own history, instructions and CI.
 
 Install Git, just and uv using the [host setup guide](soil/toolchain.md). Then run
 
@@ -13,8 +25,8 @@ just check-all
 just status
 ```
 
-An empty Garden is valid. For a new product, create a repository from your
-Plot template. For an existing product, keep its current repository. With
+An empty Garden is valid. For a new product, create a repository from the
+[Plot template](https://github.com/KyleDerZweite/plot). For an existing product, keep its current repository. With
 GitHub HTTPS access configured, clone it into your workspace using
 
 ```sh
@@ -47,7 +59,7 @@ Project discovery and notes grant no automation permissions.
 ## Workspace guide
 
 - [Soil](soil/README.md) holds the blueprint, review prompts and design notes.
-- [Shed routines](shed/routines/README.md) describes how to run a read-only task.
+- [Shed routines](shed/routines/README.md) describe how to run a read-only task.
 - [Greenhouse](greenhouse/README.md) describes machine handoffs.
 - [Glossary](GLOSSARY.md) defines project scales and maintenance terms.
 
