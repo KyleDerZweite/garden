@@ -30,7 +30,9 @@ incident reports. A maintainer should understand a failure from the log alone.
 * **Plot:** One product with several capabilities that ship together. Existing products can qualify regardless of origin.
 * **Field:** A group of independently released products or services that need coordination.
 * **Plot template** (`plot` on GitHub): The shared starting point for any scale. Using the template does not determine the scale.
-* **Shed:** The global toolbox (`shed/`) containing utility scripts, bootstrappers, and maintenance automation for the garden.
+* **Shed:** The workspace toolbox (`shed/`) for onboarding, context lookup and checks.
+* **Routines:** Repeatable tasks in `shed/routines/`. Each describes its inputs, permissions and stop condition. Scheduling is separate.
+* **Greenhouse:** Host and environment runbooks in `greenhouse/`. Private copies record deployment targets and recovery procedures.
 
 ## Infrastructure & Environment
 

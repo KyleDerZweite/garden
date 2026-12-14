@@ -6,7 +6,7 @@ your own notes. Each product can keep its own Git history, instructions and CI.
 
 ## Start here
 
-Install Git, Python 3.9+ and [just](https://just.systems/). From the root run
+Install Git, just and uv using the [host setup guide](soil/toolchain.md). Then run
 
 ```sh
 just check-all
@@ -18,7 +18,7 @@ Plot template. For an existing product, keep its current repository. With
 GitHub HTTPS access configured, clone it into your workspace using
 
 ```sh
-python3 shed/adopt.py OWNER/REPO --scale plot
+uv run --no-project python shed/adopt.py OWNER/REPO --scale plot
 just context plot/repo
 ```
 
@@ -47,8 +47,8 @@ Project discovery and notes grant no automation permissions.
 ## Workspace guide
 
 - [Soil](soil/README.md) holds the blueprint, review prompts and design notes.
-- [Automation](automation/README.md) describes how to run a read-only task.
-- [Infrastructure](infrastructure/README.md) describes machine handoffs.
+- [Shed routines](shed/routines/README.md) describes how to run a read-only task.
+- [Greenhouse](greenhouse/README.md) describes machine handoffs.
 - [Glossary](GLOSSARY.md) defines project scales and maintenance terms.
 
 For local stack and branding defaults, copy the [profile example](soil/profile.example.md)

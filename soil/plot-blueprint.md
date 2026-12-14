@@ -92,7 +92,7 @@ Keep optional maintenance notes in `.local/TRACKER.md`.
   1. `docs/user/` — End-user perspective in the product's voice, no implementation details.
   2. `docs/internals/` — **Numbered in reading order** (`00_glossary.md`, `01_architecture.md`, ...). Holds only architectural decisions + reasons, cross-component constraints, and traps you cannot easily infer from source.
   3. `docs/operations/` — **Numbered runbooks** (`00_development.md`, `01_devcontainer.md`, `03_release.md`, `04_observability.md`).
-- **Anti-drift rules (explicitly stated in `AGENTS.md`):**
+- **Documentation maintenance:**
   - *Agents can read code.* Never enumerate fields, constants, migration numbers, file catalogs, or narrate control flow in docs.
   - When behavior changes, **rewrite or delete** the affected text — never append PR summaries.
   - Local *why* belongs in a short nearby code comment (1–4 lines max); cross-cutting *why* goes in `docs/internals/` linking to source instead of copying it.
@@ -106,30 +106,15 @@ Keep optional maintenance notes in `.local/TRACKER.md`.
 
 ---
 
-### 1.3 Agent & AI Readiness
-**Key questions:**
-- Is there a single, concise, maintained entry file for agents?
-- Can an agent build, test, and deterministically verify its own changes without asking?
-- How do we keep agent context from silently bloating?
+### 1.3 Project context
 
-**How `t3code` does it:**
-- `AGENTS.md` as the single source of truth; `CLAUDE.md` contains only `@AGENTS.md`.
-- **Structure of `AGENTS.md`:**
-  1. *Product essence & non-negotiables* (3–4 core values + a short personal taste note)
-  2. *Terminology* + link to `00_glossary.md`
-  3. *"The N ways to hurt yourself"* (hard footguns: e.g. never `pkill -f`, never touch live user DBs, never bake in dev origins)
-  4. *"Hit every surface" checklist* (what must be checked before calling work done)
-  5. *Dev servers, worktree setup & test data*
-  6. *Verifying* (exact commands: fast local check vs. full CI)
-  7. *Routing table ("Read first")*: area → matching `docs/internals/` file (link, don't duplicate)
-  8. *Taste / design principles* (concise; include an escape hatch: "If a rule fights the task, say so loudly")
-- **Context-budget gate in CI** (`.github/workflows/agent-context-budget.yml`): blocks PRs that grow agent context without an explicit opt-in label.
-- **Evals (`evals/`):** for model-facing text (prompts, tool schemas, skills), run real regression evals imported directly from source.
+Keep `AGENTS.md` short enough to read at a glance. State the product boundary,
+one or two facts that are easy to miss and a link to the relevant runbook.
+Include a command only when the correct invocation is surprising. Leave
+generic style, personal preferences, checklists and transient task state out.
+Where Claude reads the same context, `CLAUDE.md` contains only `@AGENTS.md`.
 
-**Generalized for the `garden`:**
-- Keep `AGENTS.md` lean (target: **< 200 lines**); push details into `docs/` and route via table.
-- Optional CI check on max lines/bytes of `AGENTS.md`.
-- Turn every real agent/dev mistake into **Compost**: either an automated lint/check or a 2-line entry under "Ways to hurt yourself".
+See [host tools](toolchain.md) for uv and fnm. Product pins take precedence.
 
 ---
 
@@ -263,7 +248,6 @@ Keep optional maintenance notes in `.local/TRACKER.md`.
 
 #### Writing Style ("Human Voice, Anti-Slop")
 - **Direct & opinionated:** write like an engineer, not a PR department or generic LLM. Short sentences, active verbs, clear stance.
-- **Deliberate personal touch:** 1–2 spots with real voice — e.g. a short *"A note from the maintainer"* in `AGENTS.md` or blunt scope boundaries in `CONTRIBUTING.md`.
 - **Readability over completeness:** 80 clear lines someone actually reads beat 400 lines nobody opens.
 
 #### Optional umbrella branding
@@ -312,7 +296,7 @@ Before creating files, ask concisely about:
 ### Step 2: Scaffold the repo (after my reply)
 Create the foundation sized to the chosen scale (full for `Plot`/`Field`, intentionally slim for `Pot`/`Bed`):
 1. **Agent readiness (Soil):**
-   - `AGENTS.md` (concise, < 150 lines, direct human voice): product essence & non-negotiables, short taste note, terminology link, "Ways to hurt yourself", "Done" checklist, dev/worktree rules, exact verification commands, routing table to `docs/`.
+   - `AGENTS.md` with only essential project context as described in section 1.3.
    - `CLAUDE.md` containing only `@AGENTS.md`.
    - `.agents/skills/` + symlink `.claude/skills -> ../.agents/skills`.
    - `t3.json` with `Dev` and `Setup Worktree` scripts (where useful).
@@ -372,7 +356,7 @@ Clearly mark which existing files would be deleted, moved, or merged. **Wait for
 
 ### Phase 3: Execution & Verification (after my OK)
 - Execute only the approved steps cleanly.
-- Keep `AGENTS.md` concise (< 200 lines) with a routing table to `docs/` and the real project-specific footguns from this repo.
+- Keep only project-specific context in `AGENTS.md` (section 1.3).
 - Verify after changes:
   - Do all internal Markdown links in `README.md`, `AGENTS.md`, and `docs/` resolve?
   - Do the local check and test commands pass cleanly?

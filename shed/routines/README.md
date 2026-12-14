@@ -1,4 +1,4 @@
-# Automation
+# Shed routines
 
 Start with a manual `just status` from the Garden root. An existing task
 runner can invoke the same command in a private checkout. Send results only

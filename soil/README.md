@@ -5,6 +5,7 @@ and private cross-project decisions in the corresponding workspace note.
 
 | Task | Starting point |
 | --- | --- |
+| Set up Python and Node | [Host tools](toolchain.md) |
 | Start or migrate a product | [Plot blueprint](plot-blueprint.md) |
 | Review a product before changing it | [Read-only audit](audit.md) |
 | Choose local tool and branding defaults | [Profile example](profile.example.md) |

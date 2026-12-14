@@ -1,4 +1,4 @@
-# Infrastructure
+# Greenhouse
 
 In a private workspace, add a short note per machine only when needed.
 Record its role, checkout location, prerequisites, verification command
