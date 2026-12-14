@@ -1,8 +1,8 @@
-<p align="center"><img src=".github/readme/icon.png" width="72" height="72" alt="An arched greenhouse sheltering a sprout" /></p>
+<p align="center"><img src=".github/readme/emblem.png" width="108" height="108" alt="A domed glasshouse with golden doors surrounded by palms" /></p>
 
 <h1 align="center">Garden</h1>
 
-<p align="center">A shared workspace for the decisions, tools and context behind your projects.</p>
+<p align="center"><strong>You're the gardener.</strong> Give your AI agents a plot of their own and the tools to tend it.</p>
 
 <p align="center">
   <a href="https://github.com/KyleDerZweite/garden/generate"><strong>Use this template</strong></a> ·
@@ -11,7 +11,27 @@
   <a href="https://github.com/KyleDerZweite/plot">Plot template</a>
 </p>
 
-<p align="center"><img src=".github/readme/hero.webp" width="100%" alt="A glass conservatory among terraced gardens and mountain ridges" /></p>
+<p align="center"><img src=".github/readme/hero.webp" width="100%" alt="A gardener and three small robots tending separate beds around a glasshouse and lily pond" /></p>
+
+## What grows here is up to you
+
+You decide what to plant, how much room it gets and when it's ready to ship.
+Your agents can work independently when each project has a clear goal, a way
+to check the result and a boundary where they need your judgment.
+
+Say you're growing a small command-line tool. Leave a note in
+`plots/context/plot/releases.md` for whichever agent picks it up next.
+
+> - **Goal** — Let a maintainer list unpublished releases as JSON.
+> - **Check** — An empty repository prints `[]`. Run `just test` in the project.
+> - **Boundary** — Read from GitHub only. Ask before changing the output format.
+
+The agent can implement the command, test it and fix failures on its own.
+If you have to explain the same edge case twice, turn it into a test in the
+plot. The next agent inherits what you learned.
+
+Garden gives those instructions and tools a home. Bring your own AI agent
+or task runner. Creating a garden starts no jobs and grants no permissions.
 
 ## Quick start
 
