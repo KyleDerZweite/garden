@@ -1,0 +1,32 @@
+# Keep code checkouts local. Only curated Markdown notes belong in the workspace.
+plots/*
+!plots/.gitkeep
+!plots/context/
+plots/context/**
+!plots/context/**/
+!plots/context/**/*.md
+
+# Local secrets & environment
+.env
+.env.*
+*.local
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Python / Tooling caches
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local owner profile and private inventory
+/.agents/skills/garden-profile/
+/.local/
+/soil/projects.csv
+
+# Also protect a tracker accidentally written at the root
+/TRACKER.md

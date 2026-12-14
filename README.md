@@ -1,0 +1,63 @@
+# Garden
+
+Use this template to keep project decisions, team conventions and reusable
+tools in one workspace. Create a private repository from Garden before adding
+your own notes. Each product can keep its own Git history, instructions and CI.
+
+## Start here
+
+Install Git, Python 3.9+ and [just](https://just.systems/). From the root run
+
+```sh
+just check-all
+just status
+```
+
+An empty Garden is valid. For a new product, create a repository from your
+Plot template. For an existing product, keep its current repository. With
+GitHub HTTPS access configured, clone it into your workspace using
+
+```sh
+python3 shed/adopt.py OWNER/REPO --scale plot
+just context plot/repo
+```
+
+Use the actual checkout name in place of `repo`. Choose a
+[scale](GLOSSARY.md#choosing-a-scale) with `--scale pot|bed|plot|field`.
+Repeating adoption returns the matching checkout without pulling or changing
+branches. Follow [AGENTS.md](AGENTS.md) before editing a product.
+
+## Project memory
+
+A single project key connects a local directory with its optional Markdown
+note. For example, `plot/demo` maps to the checkout `plots/plot/demo/` and
+the private workspace file `plots/context/plot/demo.md`. A Field can group
+independent products such as `field/tools/editor`.
+
+- `just status` shows local directories and notes, including missing checkouts.
+- `just context demo` prints the note. Use the full key for ambiguous names.
+- On another machine, clone the private Garden to read notes immediately.
+  Fetch product code separately when needed.
+
+Start a note with what the project does, a decision and its reason, where
+to verify it, and one open question. Link to product docs for details.
+Keep private maintenance decisions in the ignored `.local/TRACKER.md`.
+Project discovery and notes grant no automation permissions.
+
+## Workspace guide
+
+- [Soil](soil/README.md) holds the blueprint, review prompts and design notes.
+- [Automation](automation/README.md) describes how to run a read-only task.
+- [Infrastructure](infrastructure/README.md) describes machine handoffs.
+- [Glossary](GLOSSARY.md) defines project scales and maintenance terms.
+
+For local stack and branding defaults, copy the [profile example](soil/profile.example.md)
+to `.agents/skills/garden-profile/SKILL.md`. This file stays on your machine.
+
+## Contribute a reusable change
+
+Apply the change in a clean checkout of the public template. Copy individual
+reviewed files and run `just check-all` there. Review `git diff --cached`
+before committing. Keep private history, context notes, machine details,
+owner defaults and credentials out of the public repository. Update a private
+workspace by applying the relevant template changes selectively.
