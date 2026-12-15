@@ -1,4 +1,4 @@
-<p align="center"><img src=".github/readme/emblem.png" width="108" height="108" alt="A domed glasshouse with golden doors surrounded by palms" /></p>
+<p align="center"><img src=".github/readme/hero.webp" width="100%" alt="A garden seen from above with winding paths, a pond and a freshly planted bed" /></p>
 
 <h1 align="center">Garden</h1>
 
@@ -10,8 +10,6 @@
   <a href="soil/README.md">Field guide</a> ·
   <a href="https://github.com/KyleDerZweite/plot">Plot template</a>
 </p>
-
-<p align="center"><img src=".github/readme/hero.webp" width="100%" alt="A gardener and three small robots tending separate beds around a glasshouse and lily pond" /></p>
 
 ## What grows here is up to you
 
